@@ -1,0 +1,71 @@
+package presences.ui;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+
+/** Écran type « tableau + formulaire + Ajouter / Modifier / Supprimer » réutilisé par chaque onglet d'administration. */
+abstract class PanneauCrud extends JPanel {
+    protected final DefaultTableModel modele;
+    protected final JTable table;
+    protected final JPanel formulaire = new JPanel(new GridLayout(0, 2, 6, 6));
+    protected final JPanel boutons = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    protected final JButton btnAjouter = new JButton("Ajouter");
+    protected final JButton btnModifier = new JButton("Modifier");
+    protected final JButton btnSupprimer = new JButton("Supprimer");
+    private final JButton btnVider = new JButton("Vider le formulaire");
+
+    PanneauCrud(String... colonnes) {
+        super(new BorderLayout(8, 8));
+        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        modele = new DefaultTableModel(colonnes, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+        table = new JTable(modele);
+        table.setAutoCreateRowSorter(true);
+        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        table.getSelectionModel().addListSelectionListener(e -> {
+            if (e.getValueIsAdjusting()) return;
+            Integer id = idSelectionne();
+            if (id != null) remplir(id);
+        });
+
+        btnAjouter.addActionListener(e -> Ui.agir(this, () -> { ajouter(); rafraichir(); }));
+        btnModifier.addActionListener(e -> avecSelection(id -> { modifier(id); rafraichir(); }));
+        btnSupprimer.addActionListener(e -> avecSelection(id -> {
+            if (Ui.confirmer(this, "Confirmer la suppression ?")) { supprimer(id); rafraichir(); }
+        }));
+        btnVider.addActionListener(e -> { table.clearSelection(); vider(); });
+        boutons.add(btnAjouter); boutons.add(btnModifier); boutons.add(btnSupprimer); boutons.add(btnVider);
+
+        JPanel bas = new JPanel(new BorderLayout(6, 6));
+        bas.add(formulaire, BorderLayout.CENTER);
+        bas.add(boutons, BorderLayout.SOUTH);
+        add(new JScrollPane(table), BorderLayout.CENTER);
+        add(bas, BorderLayout.SOUTH);
+    }
+
+    private void avecSelection(java.util.function.Consumer<Integer> action) {
+        Integer id = idSelectionne();
+        if (id == null) { Ui.info(this, "Sélectionnez d'abord une ligne dans le tableau."); return; }
+        Ui.agir(this, () -> action.accept(id));
+    }
+
+    /** L'identifiant est toujours dans la première colonne. */
+    protected Integer idSelectionne() {
+        int r = table.getSelectedRow();
+        return r < 0 ? null : (Integer) modele.getValueAt(table.convertRowIndexToModel(r), 0);
+    }
+
+    protected void champ(String libelle, JComponent composant) {
+        formulaire.add(new JLabel(libelle));
+        formulaire.add(composant);
+    }
+
+    abstract void rafraichir();
+    abstract void ajouter();
+    abstract void modifier(int id);
+    abstract void supprimer(int id);
+    abstract void remplir(int id);
+    abstract void vider();
+}

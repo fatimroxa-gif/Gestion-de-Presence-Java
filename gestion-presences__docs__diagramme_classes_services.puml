@@ -1,0 +1,27 @@
+@startuml
+title Architecture en couches — services et persistance
+skinparam classAttributeIconSize 0
+package "ui (Swing)" {
+  class LoginFrame
+  class AdminFrame
+  class EnseignantFrame
+}
+package "service" {
+  class AuthService { + connecter(login, mdp) : Utilisateur }
+  class GestionService { + ajouterEtudiant(...) + affecter(classeId, matiereId, enseignantId) ... }
+  class AppelService { + mesCours(ensId) + etudiantsDuCours(...) + enregistrerAppel(...) + historique(ensId) }
+  class ExportService { + exporterPdf(fiche, chemin) + exporterExcel(fiche, chemin) }
+}
+package "data" {
+  class Depot { + initialiser() + sauver() }
+  class Base
+}
+LoginFrame ..> AuthService
+AdminFrame ..> GestionService
+EnseignantFrame ..> AppelService
+EnseignantFrame ..> ExportService
+AuthService --> Depot
+GestionService --> Depot
+AppelService --> Depot
+Depot "1" --> "1" Base
+@enduml

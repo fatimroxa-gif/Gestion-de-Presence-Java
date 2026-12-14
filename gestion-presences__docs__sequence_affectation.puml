@@ -1,0 +1,26 @@
+@startuml
+title Séquence — Affectation d'un enseignant à une matière dans une classe
+actor Administrateur
+participant ":PanneauAffectations" as UI
+participant ":GestionService" as GS
+participant ":Base" as Base
+participant ":Depot" as Depot
+Administrateur -> UI : choisit classe, matière, enseignant puis « Définir »
+UI -> GS : affecter(classeId, matiereId, enseignantId)
+GS -> Base : vérifier existence de la classe, de la matière, de l'enseignant
+alt une des entités est introuvable
+  GS --> UI : AppException
+  UI --> Administrateur : message d'erreur
+else tout existe
+  GS -> Base : chercher l'affectation (classe, matière)
+  alt affectation déjà existante
+    GS -> Base : remplacer l'enseignant désigné
+  else nouvelle affectation
+    GS -> Base : ajouter Affectation(classe, matière, enseignant)
+  end
+  GS -> Depot : sauver()
+  GS --> UI : affectation
+  UI -> UI : rafraichir le tableau
+  UI --> Administrateur : affectation visible dans la liste
+end
+@enduml

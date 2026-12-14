@@ -1,0 +1,77 @@
+@startuml
+title Diagramme de classes — Gestion des présences
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+enum Role {
+  ADMINISTRATEUR
+  ENSEIGNANT
+}
+
+abstract class Utilisateur {
+  - id : int
+  - nom : String
+  - prenom : String
+  - login : String
+  - empreinte : String
+  + verifierMotDePasse(mdp : String) : boolean
+  + changerMotDePasse(mdp : String)
+  + {abstract} getRole() : Role
+}
+class Administrateur
+class Enseignant
+
+class Etudiant {
+  - id : int
+  - matricule : String
+  - nom : String
+  - prenom : String
+}
+class Classe {
+  - id : int
+  - nom : String
+}
+class Matiere {
+  - id : int
+  - libelle : String
+}
+class Affectation {
+  - id : int
+}
+class FichePresence {
+  - id : int
+  - dateHeure : LocalDateTime
+  - enseignantNom : String
+  - classeNom : String
+  - matiereLibelle : String
+  + getNbPresents() : long
+  + getNbAbsents() : long
+}
+class LignePresence <<record>> {
+  matricule : String
+  nom : String
+  prenom : String
+  present : boolean
+}
+
+Utilisateur <|-- Administrateur
+Utilisateur <|-- Enseignant
+Utilisateur ..> Role
+
+Classe "1" -- "0..*" Etudiant : contient >
+Affectation "0..*" --> "1" Classe
+Affectation "0..*" --> "1" Matiere
+Affectation "0..*" --> "0..1" Enseignant : enseignant désigné
+Enseignant "1" -- "0..*" FichePresence : réalise >
+FichePresence "1" *-- "1..*" LignePresence : contient
+
+note bottom of FichePresence
+  Fiche immuable : elle contient des COPIES
+  (noms, libellés, lignes). Elle n'est donc pas
+  affectée par les modifications ultérieures.
+end note
+note right of Affectation
+  Unicité du couple (classe, matière) :
+  un seul enseignant par matière et par classe.
+end note
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+title Séquence — Réalisation et enregistrement d'un appel
+actor Enseignant
+participant ":PanneauAppel" as UI
+participant ":AppelService" as AS
+participant ":Base" as Base
+participant ":Depot" as Depot
+Enseignant -> UI : ouvre l'onglet « Faire l'appel »
+UI -> AS : mesCours(enseignantId)
+AS --> UI : classes et matières attribuées à l'enseignant
+Enseignant -> UI : sélectionne une classe et une matière
+UI -> AS : etudiantsDuCours(enseignantId, affectationId)
+AS -> AS : vérifier que le cours est attribué à l'enseignant
+AS --> UI : liste des étudiants de la classe
+loop pour chaque étudiant présent
+  Enseignant -> UI : coche l'étudiant
+end
+Enseignant -> UI : clique « Valider et enregistrer la fiche »
+UI -> Enseignant : demande de confirmation (présents / absents)
+Enseignant --> UI : confirme
+UI -> AS : enregistrerAppel(enseignantId, affectationId, idsPresents)
+AS -> AS : vérifier l'accès au cours
+alt accès refusé ou classe vide
+  AS --> UI : AppException
+  UI --> Enseignant : message d'erreur
+else accès autorisé
+  AS -> AS : construire les LignePresence (non cochés = absents)
+  AS -> Base : ajouter FichePresence(date et heure, enseignant, classe, matière, lignes)
+  AS -> Depot : sauver()
+  AS --> UI : fiche enregistrée
+  UI --> Enseignant : « Fiche n° X enregistrée »
+end
+@enduml
