@@ -27,7 +27,9 @@ public class LoginFrame extends JFrame {
         JPanel contenu = new JPanel(new BorderLayout(10, 16));
         contenu.setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
         contenu.add(titre, BorderLayout.NORTH);
-        contenu.add(form, BorderLayout.CENTER);
+        JPanel zoneFormulaire = new JPanel(new GridBagLayout());
+        zoneFormulaire.add(form);
+        contenu.add(zoneFormulaire, BorderLayout.CENTER);
         contenu.add(ok, BorderLayout.SOUTH);
         setContentPane(contenu);
         getRootPane().setDefaultButton(ok);
