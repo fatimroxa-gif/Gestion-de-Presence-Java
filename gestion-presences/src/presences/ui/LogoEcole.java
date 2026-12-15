@@ -38,7 +38,7 @@ final class LogoEcole extends JComponent {
         page.moveTo(51, 53); page.quadTo(66, 45, 78, 51); page.lineTo(78, 70);
         page.quadTo(65, 65, 51, 72); page.closePath();
         g.fill(page);
-        g.setColor(new Color(20, 184, 166));
+        g.setColor(new Color(96, 165, 250));
         g.setStroke(new BasicStroke(2.2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g.drawLine(50, 54, 50, 73);
         g.drawLine(28, 57, 41, 59);
@@ -47,8 +47,8 @@ final class LogoEcole extends JComponent {
         Path2D toque = new Path2D.Float();
         toque.moveTo(18, 38); toque.lineTo(50, 25); toque.lineTo(82, 38);
         toque.lineTo(50, 51); toque.closePath();
-        g.setColor(new Color(245, 190, 75)); g.fill(toque);
-        g.setColor(new Color(255, 218, 130));
+        g.setColor(new Color(96, 165, 250)); g.fill(toque);
+        g.setColor(new Color(191, 219, 254));
         g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g.drawLine(30, 43, 30, 52);
         g.draw(new QuadCurve2D.Float(30, 52, 50, 62, 70, 52));
@@ -56,7 +56,7 @@ final class LogoEcole extends JComponent {
         g.drawLine(78, 39, 78, 53);
         g.fillOval(75, 51, 6, 6);
         g.setFont(new Font("Segoe UI", Font.BOLD, 9));
-        g.setColor(new Color(255, 218, 130));
+        g.setColor(new Color(219, 234, 254));
         FontMetrics metriques = g.getFontMetrics();
         g.drawString("UJSL", (100 - metriques.stringWidth("UJSL")) / 2f, 85);
         g.dispose();

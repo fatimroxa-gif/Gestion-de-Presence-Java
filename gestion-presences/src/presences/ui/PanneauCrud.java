@@ -9,7 +9,7 @@ abstract class PanneauCrud extends JPanel {
     protected final DefaultTableModel modele;
     protected final JTable table;
     protected final JPanel formulaire = new JPanel(new GridLayout(0, 2, 6, 6));
-    protected final JPanel boutons = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    protected final JPanel boutons = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 6));
     protected final JButton btnAjouter = new JButton("Ajouter");
     protected final JButton btnModifier = new JButton("Modifier");
     protected final JButton btnSupprimer = new JButton("Supprimer");
@@ -52,7 +52,10 @@ abstract class PanneauCrud extends JPanel {
         formulaire.setBorder(BorderFactory.createEmptyBorder(2, 2, 10, 2));
         boutons.setBackground(Ui.SURFACE);
         boutons.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Ui.LIGNE));
-        bas.add(formulaire, BorderLayout.CENTER);
+        JPanel formulaireCentre = new JPanel(new GridBagLayout());
+        formulaireCentre.setBackground(Ui.SURFACE);
+        formulaireCentre.add(formulaire);
+        bas.add(formulaireCentre, BorderLayout.CENTER);
         bas.add(boutons, BorderLayout.SOUTH);
         add(new JScrollPane(table), BorderLayout.CENTER);
         add(bas, BorderLayout.SOUTH);
@@ -71,7 +74,11 @@ abstract class PanneauCrud extends JPanel {
     }
 
     protected void champ(String libelle, JComponent composant) {
-        formulaire.add(new JLabel(libelle));
+        composant.setPreferredSize(new Dimension(240, 36));
+        JLabel etiquette = new JLabel(libelle);
+        etiquette.setForeground(Ui.ENCRE);
+        etiquette.setFont(etiquette.getFont().deriveFont(Font.BOLD, 13f));
+        formulaire.add(etiquette);
         formulaire.add(composant);
     }
 

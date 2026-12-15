@@ -31,7 +31,7 @@ public class AdminFrame extends JFrame {
         resume.setBorder(BorderFactory.createEmptyBorder(16, 20, 14, 20));
         resume.add(Ui.carteStat("Étudiants", String.valueOf(gs.etudiants().size()), "inscrits dans l’établissement", Ui.ACCENT));
         resume.add(Ui.carteStat("Classes", String.valueOf(gs.classes().size()), "groupes pédagogiques", new Color(59, 130, 246)));
-        resume.add(Ui.carteStat("Enseignants", String.valueOf(gs.enseignants().size()), "comptes actifs", new Color(245, 158, 11)));
+        resume.add(Ui.carteStat("Enseignants", String.valueOf(gs.enseignants().size()), "comptes actifs", new Color(96, 165, 250)));
         JPanel espace = new JPanel(new BorderLayout(0, 0));
         espace.setBackground(Ui.FOND);
         espace.add(resume, BorderLayout.NORTH);

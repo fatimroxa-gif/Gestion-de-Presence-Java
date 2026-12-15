@@ -16,13 +16,13 @@ import java.time.format.DateTimeFormatter;
 
 /** Petits utilitaires d'interface (messages, gestion des erreurs métier). */
 public final class Ui {
-    static final Color FOND = new Color(245, 247, 251);
-    static final Color SURFACE = Color.WHITE;
-    static final Color ENCRE = new Color(28, 39, 56);
-    static final Color TEXTE_DOUX = new Color(100, 116, 139);
-    static final Color PRIMAIRE = new Color(31, 78, 121);
-    static final Color ACCENT = new Color(17, 128, 121);
-    static final Color LIGNE = new Color(226, 232, 240);
+    static final Color FOND = new Color(229, 239, 255);
+    static final Color SURFACE = new Color(248, 251, 255);
+    static final Color ENCRE = new Color(20, 43, 82);
+    static final Color TEXTE_DOUX = new Color(76, 101, 143);
+    static final Color PRIMAIRE = new Color(20, 63, 145);
+    static final Color ACCENT = new Color(37, 99, 235);
+    static final Color LIGNE = new Color(194, 214, 245);
     static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     private Ui() { }
 
@@ -52,6 +52,7 @@ public final class Ui {
         UIManager.put("control", FOND);
         UIManager.put("TabbedPane.contentAreaColor", SURFACE);
         UIManager.put("TabbedPane.focus", ACCENT);
+        UIManager.put("TabbedPane.selected", new Color(217, 232, 255));
         UIManager.put("ScrollPane.border", BorderFactory.createLineBorder(LIGNE));
     }
 
@@ -136,14 +137,14 @@ public final class Ui {
         JTableHeader entete = table.getTableHeader();
         entete.setReorderingAllowed(false);
         entete.setPreferredSize(new Dimension(entete.getPreferredSize().width, 38));
-        entete.setBackground(new Color(237, 242, 248));
+        entete.setBackground(new Color(219, 233, 255));
         entete.setForeground(ENCRE);
         entete.setFont(new Font("Segoe UI", Font.BOLD, 13));
         DefaultTableCellRenderer lignes = new DefaultTableCellRenderer() {
             @Override public Component getTableCellRendererComponent(JTable t, Object valeur,
                     boolean selectionne, boolean focus, int ligne, int colonne) {
                 Component c = super.getTableCellRendererComponent(t, valeur, selectionne, focus, ligne, colonne);
-                if (!selectionne) c.setBackground(ligne % 2 == 0 ? Color.WHITE : new Color(248, 250, 252));
+                if (!selectionne) c.setBackground(ligne % 2 == 0 ? Color.WHITE : new Color(242, 247, 255));
                 setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 8));
                 return c;
             }
@@ -156,7 +157,7 @@ public final class Ui {
     static void styliserBouton(JButton bouton, boolean principal) {
         bouton.setFont(new Font("Segoe UI", Font.BOLD, 13));
         bouton.setForeground(principal ? Color.WHITE : ENCRE);
-        bouton.setBackground(principal ? ACCENT : new Color(235, 241, 248));
+        bouton.setBackground(principal ? ACCENT : new Color(218, 232, 255));
         bouton.setFocusPainted(false);
         bouton.setBorder(BorderFactory.createEmptyBorder(10, 16, 10, 16));
         bouton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
