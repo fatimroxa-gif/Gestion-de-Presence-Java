@@ -47,3 +47,9 @@ Plusieurs appels le même jour pour la même classe et la même matière sont po
 
 ## 6. Fichiers fournis
 `presences.jar` (application), `src/` (code source), `donnees/` (jeu de données), `exemple/` (fiche exportée PDF et Excel), `docs/` (diagrammes UML en PlantUML).
+
+## 7. Consulter la base SQLite
+- Fichier : `gestion-presences/donnees/presences.sqlite` (ou `donnees/presences.sqlite` si le dépôt courant est déjà le dossier `gestion-presences`).
+- **VS Code** : ouvrir le dossier du projet, installer l'extension « SQLite » depuis le Marketplace, puis ouvrir le fichier `.sqlite` avec la commande `SQLite: Open Database`.
+- **Eclipse** : le fichier apparaît dans Project Explorer après actualisation du projet. Pour parcourir les tables dans l'IDE, utiliser la vue Data Source Explorer avec un profil SQLite et le pilote JDBC Xerial fourni par la dépendance Maven.
+- **GitHub** : le fichier est conservé dans la branche `fatim`, mais l'aperçu Web de GitHub ne présente pas les tables d'un fichier binaire. Télécharger le fichier puis l'ouvrir dans VS Code ou Eclipse.
