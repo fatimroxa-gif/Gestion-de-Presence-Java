@@ -13,30 +13,72 @@ import java.awt.*;
 public class LoginFrame extends JFrame {
     public LoginFrame(Depot depot) {
         super("Gestion des présences — Connexion");
+        Ui.appliquerLogoFenetre(this);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         JTextField login = new JTextField(20);
         JPasswordField mdp = new JPasswordField(20);
         JButton ok = new JButton("Se connecter");
 
         JPanel racine = new JPanel(new GridLayout(1, 2));
-        JPanel accueil = new JPanel(new GridBagLayout());
-        accueil.setBackground(Ui.PRIMAIRE);
-        JPanel texteAccueil = new JPanel(new java.awt.GridLayout(0, 1, 0, 16));
+        JPanel accueil = new JPanel(new GridBagLayout()) {
+            @Override protected void paintComponent(Graphics graphics) {
+                Graphics2D g = (Graphics2D) graphics.create();
+                g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g.setPaint(new GradientPaint(0, 0, new Color(13, 35, 64), getWidth(), getHeight(), new Color(31, 92, 132)));
+                g.fillRect(0, 0, getWidth(), getHeight());
+                g.setColor(new Color(255, 255, 255, 15));
+                g.fillOval(getWidth() - 170, -100, 300, 300);
+                g.fillOval(-130, getHeight() - 145, 300, 300);
+                g.dispose();
+                super.paintComponent(graphics);
+            }
+        };
+        accueil.setOpaque(false);
+        JPanel texteAccueil = new JPanel();
+        texteAccueil.setLayout(new BoxLayout(texteAccueil, BoxLayout.Y_AXIS));
         texteAccueil.setOpaque(false);
-        JLabel marque = new JLabel("GESTION SCOLAIRE");
-        marque.setForeground(new Color(147, 197, 253));
-        marque.setFont(marque.getFont().deriveFont(Font.BOLD, 13f));
-        JLabel grandTitre = new JLabel("Gestion des\nprésences");
-        grandTitre.setText("<html>Gestion des<br>présences</html>");
+        JPanel marque = new JPanel(new FlowLayout(FlowLayout.LEFT, 14, 0));
+        marque.setOpaque(false);
+        marque.add(new LogoEcole(68));
+        JPanel nomMarque = new JPanel(new java.awt.GridLayout(0, 1, 0, 4));
+        nomMarque.setOpaque(false);
+        JLabel ligne1 = new JLabel("CAMPUS NUMÉRIQUE");
+        ligne1.setForeground(new Color(147, 197, 253));
+        ligne1.setFont(ligne1.getFont().deriveFont(Font.BOLD, 12f));
+        JLabel ligne2 = new JLabel("ESPACE SCOLAIRE");
+        ligne2.setForeground(Color.WHITE);
+        ligne2.setFont(ligne2.getFont().deriveFont(Font.BOLD, 15f));
+        nomMarque.add(ligne1);
+        nomMarque.add(ligne2);
+        marque.add(nomMarque);
+        JLabel rubrique = new JLabel("PORTAIL DU PERSONNEL");
+        rubrique.setForeground(new Color(110, 231, 221));
+        rubrique.setFont(rubrique.getFont().deriveFont(Font.BOLD, 12f));
+        JLabel grandTitre = new JLabel("<html>Chaque présence<br>compte.</html>");
         grandTitre.setForeground(Color.WHITE);
-        grandTitre.setFont(grandTitre.getFont().deriveFont(Font.BOLD, 34f));
-        JLabel description = new JLabel("<html>Un suivi simple et clair de<br>l’assiduité de vos étudiants.</html>");
+        grandTitre.setFont(grandTitre.getFont().deriveFont(Font.BOLD, 32f));
+        JLabel description = new JLabel("<html>Un espace unique pour suivre les appels,<br>les classes et la progression des étudiants.</html>");
         description.setForeground(new Color(219, 234, 254));
-        description.setFont(description.getFont().deriveFont(16f));
+        description.setFont(description.getFont().deriveFont(15f));
+        JLabel accroche = new JLabel("Présence • Suivi • Réussite");
+        accroche.setForeground(new Color(191, 219, 254));
+        accroche.setFont(accroche.getFont().deriveFont(Font.ITALIC, 13f));
         texteAccueil.add(marque);
+        texteAccueil.add(Box.createVerticalStrut(48));
+        texteAccueil.add(rubrique);
+        texteAccueil.add(Box.createVerticalStrut(14));
         texteAccueil.add(grandTitre);
+        texteAccueil.add(Box.createVerticalStrut(14));
         texteAccueil.add(description);
-        accueil.add(texteAccueil);
+        texteAccueil.add(Box.createVerticalStrut(28));
+        texteAccueil.add(accroche);
+        GridBagConstraints accueilContraintes = new GridBagConstraints();
+        accueilContraintes.gridx = 0; accueilContraintes.gridy = 0;
+        accueilContraintes.anchor = GridBagConstraints.WEST;
+        accueilContraintes.fill = GridBagConstraints.HORIZONTAL;
+        accueilContraintes.weightx = 1;
+        accueilContraintes.insets = new Insets(36, 44, 36, 34);
+        accueil.add(texteAccueil, accueilContraintes);
 
         JPanel zoneFormulaire = new JPanel(new GridBagLayout());
         zoneFormulaire.setBackground(Ui.FOND);
@@ -44,8 +86,10 @@ public class LoginFrame extends JFrame {
             @Override protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(new Color(15, 23, 42, 24));
+                g2.fillRoundRect(2, 5, getWidth() - 4, getHeight() - 5, 26, 26);
                 g2.setColor(Ui.SURFACE);
-                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 22, 22);
+                g2.fillRoundRect(0, 0, getWidth() - 2, getHeight() - 5, 26, 26);
                 g2.dispose();
                 super.paintComponent(g);
             }
@@ -67,9 +111,11 @@ public class LoginFrame extends JFrame {
         JLabel labelLogin = new JLabel("Identifiant");
         labelLogin.setFont(labelLogin.getFont().deriveFont(Font.BOLD, 13f));
         login.setPreferredSize(new Dimension(300, 42));
+        Ui.styliserChamp(login);
         JLabel labelMdp = new JLabel("Mot de passe");
         labelMdp.setFont(labelMdp.getFont().deriveFont(Font.BOLD, 13f));
         mdp.setPreferredSize(new Dimension(300, 42));
+        Ui.styliserChamp(mdp);
         form.add(labelLogin);
         form.add(login);
         form.add(Box.createVerticalStrut(8));
