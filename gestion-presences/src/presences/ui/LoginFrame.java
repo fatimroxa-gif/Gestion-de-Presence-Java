@@ -12,7 +12,7 @@ import java.awt.*;
 /** Fenêtre d'authentification : ouvre l'espace correspondant au profil (administrateur ou enseignant). */
 public class LoginFrame extends JFrame {
     public LoginFrame(Depot depot) {
-        super("Gestion des présences — Connexion");
+        super("UJSL — Gestion des présences — Connexion");
         Ui.appliquerLogoFenetre(this);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         JTextField login = new JTextField(20);
@@ -42,10 +42,10 @@ public class LoginFrame extends JFrame {
         marque.add(new LogoEcole(68));
         JPanel nomMarque = new JPanel(new java.awt.GridLayout(0, 1, 0, 4));
         nomMarque.setOpaque(false);
-        JLabel ligne1 = new JLabel("CAMPUS NUMÉRIQUE");
+        JLabel ligne1 = new JLabel("UJSL");
         ligne1.setForeground(new Color(147, 197, 253));
         ligne1.setFont(ligne1.getFont().deriveFont(Font.BOLD, 12f));
-        JLabel ligne2 = new JLabel("ESPACE SCOLAIRE");
+        JLabel ligne2 = new JLabel("GESTION DES PRÉSENCES");
         ligne2.setForeground(Color.WHITE);
         ligne2.setFont(ligne2.getFont().deriveFont(Font.BOLD, 15f));
         nomMarque.add(ligne1);

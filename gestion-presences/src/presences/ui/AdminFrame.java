@@ -10,7 +10,7 @@ import java.awt.*;
 /** Espace de l'administrateur : un onglet par référentiel. */
 public class AdminFrame extends JFrame {
     public AdminFrame(Depot depot, Utilisateur admin) {
-        super("Gestion des présences — Administration (" + admin.getNomComplet() + ")");
+        super("UJSL — Gestion des présences — Administration (" + admin.getNomComplet() + ")");
         Ui.appliquerLogoFenetre(this);
         GestionService gs = new GestionService(depot);
         JTabbedPane onglets = new JTabbedPane();

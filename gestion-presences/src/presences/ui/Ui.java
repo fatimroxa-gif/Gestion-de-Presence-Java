@@ -61,7 +61,7 @@ public final class Ui {
         entete.setBorder(BorderFactory.createEmptyBorder(16, 24, 16, 24));
         JPanel textes = new JPanel(new java.awt.GridLayout(0, 1, 0, 4));
         textes.setOpaque(false);
-        JLabel principal = new JLabel(titre);
+        JLabel principal = new JLabel("UJSL  ·  " + titre);
         principal.setForeground(Color.WHITE);
         principal.setFont(principal.getFont().deriveFont(Font.BOLD, 20f));
         JLabel detail = new JLabel(sousTitre);

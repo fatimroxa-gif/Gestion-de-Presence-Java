@@ -55,6 +55,10 @@ final class LogoEcole extends JComponent {
         g.setStroke(new BasicStroke(2.4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g.drawLine(78, 39, 78, 53);
         g.fillOval(75, 51, 6, 6);
+        g.setFont(new Font("Segoe UI", Font.BOLD, 9));
+        g.setColor(new Color(255, 218, 130));
+        FontMetrics metriques = g.getFontMetrics();
+        g.drawString("UJSL", (100 - metriques.stringWidth("UJSL")) / 2f, 85);
         g.dispose();
     }
 }
