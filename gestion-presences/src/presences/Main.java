@@ -4,17 +4,14 @@ import presences.data.Depot;
 import presences.ui.LoginFrame;
 
 import javax.swing.*;
-import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Point d'entrée. Argument facultatif : chemin de la base SQLite (par défaut donnees/presences.sqlite). */
+/** Point d'entrée de l'application connectée à MySQL. */
 public class Main {
     public static void main(String[] args) {
-        Path dossierProjet = Files.isDirectory(Path.of("gestion-presences"))
-                ? Path.of("gestion-presences") : Path.of(".");
-        Path fichierBase = Path.of(args.length > 0 ? args[0]
-                : dossierProjet.resolve("donnees/presences.sqlite").toString());
-        Depot depot = new Depot(fichierBase, fichierBase.resolveSibling("presences.dat"));
+        Path ancienFichier = Path.of("gestion-presences/donnees/presences.dat");
+        if (!java.nio.file.Files.exists(ancienFichier)) ancienFichier = Path.of("donnees/presences.dat");
+        Depot depot = new Depot(Path.of("donnees/presences"), ancienFichier);
         try {
             depot.initialiser();
         } catch (AppException e) {

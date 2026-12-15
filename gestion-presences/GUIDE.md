@@ -3,7 +3,7 @@
 ## 1. Prérequis
 - **Java 17 ou plus récent** (JDK pour compiler et lancer).
 - **Maven 3.8 ou plus récent** pour télécharger le pilote JDBC et construire le JAR autonome.
-- SQLite est embarqué dans l'application via le pilote JDBC : aucun serveur de base de données n'est à démarrer.
+- Un serveur MySQL (ou MariaDB compatible) doit être installé et démarré. Le pilote officiel MySQL Connector/J est téléchargé par Maven.
 
 ## 2. Installation et lancement
 Construisez d'abord l'application avec `./build.sh` (Windows : `mvn clean package -DskipTests` depuis la racine du dépôt). Le JAR autonome est créé dans `gestion-presences/target/presences.jar`.
@@ -13,9 +13,11 @@ Construisez d'abord l'application avec `./build.sh` (Windows : `mvn clean packag
 | Windows | double-clic sur `lancer.bat` (après la compilation) |
 | Linux / macOS | `./lancer.sh` (après la compilation) |
 
-La base SQLite est enregistrée dans `gestion-presences/donnees/presences.sqlite`. Les scripts de lancement choisissent ce chemin depuis la racine du dépôt comme depuis le dossier `gestion-presences`.
+La base utilisée est `gestion_presences` sur le serveur MySQL local (`localhost:3306`). Dans HeidiSQL, MySQL Workbench ou phpMyAdmin, exécutez `gestion-presences/sql/creer_base.sql` une fois. L'application crée ensuite ses tables au démarrage.
 
-À la première ouverture après cette mise à jour, si `donnees/presences.dat` existe et qu'aucune donnée SQLite n'existe encore, l'application importe automatiquement les données dans SQLite. Le fichier `.dat` original n'est pas supprimé ni modifié. En l'absence de fichier historique, les données de démonstration sont créées.
+Par défaut, l'application se connecte avec l'utilisateur `root` sans mot de passe. Pour utiliser d'autres paramètres, définissez `PRESENCES_DB_URL`, `PRESENCES_DB_USER` et `PRESENCES_DB_PASSWORD` dans l'environnement avant de lancer Eclipse ou VS Code. Ne mettez jamais votre mot de passe dans GitHub.
+
+Si `donnees/presences.dat` existe et que les tables MySQL sont vides, l'application importe les données historiques. Le fichier `.dat` original n'est pas supprimé ni modifié. En l'absence de fichier historique, les données de démonstration sont créées.
 
 **Recompiler** : `./build.sh` (Linux/macOS ou Git Bash) ou `mvn clean package -DskipTests` depuis la racine. Dans Eclipse, actualiser le projet Maven après l'ajout du `pom.xml`; la classe de démarrage est `presences.Main`.
 
@@ -29,7 +31,7 @@ La base SQLite est enregistrée dans `gestion-presences/donnees/presences.sqlite
 | Enseignant (Traoré Awa) | `traore` | `prof123` |
 
 Jeu de données : 2 classes (L3 DASI : 8 étudiants, L2 Informatique : 6 étudiants), 4 matières, 5 cours attribués.
-Pour repartir de zéro, sauvegardez puis supprimez `donnees/presences.sqlite` : la base de démonstration sera recréée au prochain lancement (si l'ancien `.dat` est toujours présent, il sera réimporté).
+Pour repartir de zéro, sauvegardez puis videz/supprimez la base `gestion_presences` dans votre outil MySQL. Au prochain lancement, les tables et données seront recréées.
 
 ## 4. Utilisation — Administrateur
 Onglets : **Étudiants**, **Classes**, **Matières**, **Enseignants**, **Cours (matières, enseignants)**.
@@ -48,8 +50,8 @@ Plusieurs appels le même jour pour la même classe et la même matière sont po
 ## 6. Fichiers fournis
 `presences.jar` (application), `src/` (code source), `donnees/` (jeu de données), `exemple/` (fiche exportée PDF et Excel), `docs/` (diagrammes UML en PlantUML).
 
-## 7. Consulter la base SQLite
-- Fichier : `gestion-presences/donnees/presences.sqlite` (ou `donnees/presences.sqlite` si le dépôt courant est déjà le dossier `gestion-presences`).
-- **VS Code** : ouvrir le dossier du projet, installer l'extension « SQLite » depuis le Marketplace, puis ouvrir le fichier `.sqlite` avec la commande `SQLite: Open Database`.
-- **Eclipse** : le fichier apparaît dans Project Explorer après actualisation du projet. Pour parcourir les tables dans l'IDE, utiliser la vue Data Source Explorer avec un profil SQLite et le pilote JDBC Xerial fourni par la dépendance Maven.
-- **GitHub** : le fichier est conservé dans la branche `fatim`, mais l'aperçu Web de GitHub ne présente pas les tables d'un fichier binaire. Télécharger le fichier puis l'ouvrir dans VS Code ou Eclipse.
+## 7. Voir les tables MySQL
+- **HeidiSQL** : connectez-vous à `localhost`, port `3306`, utilisateur `root`, puis ouvrez `gestion_presences`.
+- **MySQL Workbench** ou **phpMyAdmin** : utilisez les mêmes paramètres de connexion. Dans VS Code, installez une extension compatible MySQL et ajoutez une connexion au serveur.
+- **Eclipse** : utilisez *Database Development > Data Source Explorer* et créez une connexion MySQL avec l'hôte `localhost`, le port `3306`, la base `gestion_presences` et vos identifiants.
+- **GitHub** : GitHub contient le code Java et le script SQL de création. La base active reste dans le serveur MySQL de votre ordinateur; GitHub ne peut pas héberger le serveur.

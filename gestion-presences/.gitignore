@@ -7,3 +7,4 @@ target/
 .settings
 donnees/presences.sqlite-shm
 donnees/presences.sqlite-wal
+donnees/presences.sqlite

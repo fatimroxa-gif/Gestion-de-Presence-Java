@@ -20,9 +20,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Stockage SQLite. Les anciens fichiers Java serialises sont importes une seule fois. */
+/** Stockage MySQL. Les anciens fichiers Java serialises sont importes une seule fois. */
 public class Depot {
-    private final Path fichier;
     private final Path ancienFichier;
     private Base base;
 
@@ -31,7 +30,6 @@ public class Depot {
     }
 
     public Depot(Path fichier, Path ancienFichier) {
-        this.fichier = fichier;
         this.ancienFichier = ancienFichier;
     }
 
@@ -40,12 +38,10 @@ public class Depot {
     /** Cree le schema, charge la base SQL ou migre les donnees de demonstration/legacy. */
     public void initialiser() {
         try {
-            Path dossier = fichier.toAbsolutePath().getParent();
-            if (dossier != null) Files.createDirectories(dossier);
             creerSchema();
             if (contientDonnees()) {
-                base = chargerSqlite();
-            } else if (Files.exists(ancienFichier) && !ancienFichier.equals(fichier)) {
+                base = chargerMysql();
+            } else if (ancienFichier != null && Files.exists(ancienFichier)) {
                 base = chargerAncienFichier();
                 sauver();
             } else {
@@ -53,80 +49,60 @@ public class Depot {
                 DonneesDemo.remplir(base);
                 sauver();
             }
-        } catch (IOException | SQLException e) {
-            throw new AppException("Initialisation de la base SQLite impossible : " + fichier, e);
+        } catch (SQLException e) {
+            throw new AppException("Connexion ou initialisation MySQL impossible. Vérifiez le serveur, la base et les variables PRESENCES_DB_*.", e);
         }
     }
 
     private Connection connexion() throws SQLException {
-        Connection c = DriverManager.getConnection("jdbc:sqlite:" + fichier.toAbsolutePath());
-        try (Statement s = c.createStatement()) {
-            s.execute("PRAGMA foreign_keys = ON");
-            s.execute("PRAGMA busy_timeout = 5000");
-        }
-        return c;
+        return DriverManager.getConnection(DatabaseConfig.url(), DatabaseConfig.user(), DatabaseConfig.password());
     }
 
     private void creerSchema() throws SQLException {
         try (Connection c = connexion(); Statement s = c.createStatement()) {
             s.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS utilisateurs (
-                    id INTEGER PRIMARY KEY,
-                    role TEXT NOT NULL CHECK (role IN ('ADMINISTRATEUR', 'ENSEIGNANT')),
-                    nom TEXT NOT NULL,
-                    prenom TEXT NOT NULL,
-                    login TEXT NOT NULL COLLATE NOCASE UNIQUE,
-                    sel TEXT NOT NULL,
-                    empreinte TEXT NOT NULL
-                )
+                    id INT PRIMARY KEY, role VARCHAR(30) NOT NULL,
+                    nom VARCHAR(120) NOT NULL, prenom VARCHAR(120) NOT NULL,
+                    login VARCHAR(190) NOT NULL UNIQUE, sel VARCHAR(128) NOT NULL,
+                    empreinte VARCHAR(256) NOT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
                 """);
-            s.executeUpdate("CREATE TABLE IF NOT EXISTS classes (id INTEGER PRIMARY KEY, nom TEXT NOT NULL COLLATE NOCASE UNIQUE)");
-            s.executeUpdate("CREATE TABLE IF NOT EXISTS matieres (id INTEGER PRIMARY KEY, libelle TEXT NOT NULL COLLATE NOCASE UNIQUE)");
+            s.executeUpdate("CREATE TABLE IF NOT EXISTS classes (id INT PRIMARY KEY, nom VARCHAR(190) NOT NULL UNIQUE) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+            s.executeUpdate("CREATE TABLE IF NOT EXISTS matieres (id INT PRIMARY KEY, libelle VARCHAR(190) NOT NULL UNIQUE) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
             s.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS etudiants (
-                    id INTEGER PRIMARY KEY,
-                    matricule TEXT NOT NULL COLLATE NOCASE UNIQUE,
-                    nom TEXT NOT NULL,
-                    prenom TEXT NOT NULL,
-                    classe_id INTEGER,
+                    id INT PRIMARY KEY, matricule VARCHAR(100) NOT NULL UNIQUE,
+                    nom VARCHAR(120) NOT NULL, prenom VARCHAR(120) NOT NULL, classe_id INT,
                     FOREIGN KEY (classe_id) REFERENCES classes(id)
-                )
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
                 """);
             s.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS affectations (
-                    id INTEGER PRIMARY KEY,
-                    classe_id INTEGER NOT NULL,
-                    matiere_id INTEGER NOT NULL,
-                    enseignant_id INTEGER,
+                    id INT PRIMARY KEY, classe_id INT NOT NULL,
+                    matiere_id INT NOT NULL, enseignant_id INT,
                     UNIQUE (classe_id, matiere_id),
                     FOREIGN KEY (classe_id) REFERENCES classes(id),
                     FOREIGN KEY (matiere_id) REFERENCES matieres(id),
                     FOREIGN KEY (enseignant_id) REFERENCES utilisateurs(id)
-                )
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
                 """);
             s.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS fiches (
-                    id INTEGER PRIMARY KEY,
-                    date_heure TEXT NOT NULL,
-                    enseignant_id INTEGER NOT NULL,
-                    enseignant_nom TEXT NOT NULL,
-                    classe_nom TEXT NOT NULL,
-                    matiere_libelle TEXT NOT NULL
-                )
+                    id INT PRIMARY KEY, date_heure VARCHAR(40) NOT NULL,
+                    enseignant_id INT NOT NULL, enseignant_nom VARCHAR(240) NOT NULL,
+                    classe_nom VARCHAR(190) NOT NULL, matiere_libelle VARCHAR(190) NOT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
                 """);
             s.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS lignes_presence (
-                    fiche_id INTEGER NOT NULL,
-                    position INTEGER NOT NULL,
-                    matricule TEXT NOT NULL,
-                    nom TEXT NOT NULL,
-                    prenom TEXT NOT NULL,
-                    present INTEGER NOT NULL CHECK (present IN (0, 1)),
+                    fiche_id INT NOT NULL, position INT NOT NULL,
+                    matricule VARCHAR(100) NOT NULL, nom VARCHAR(120) NOT NULL,
+                    prenom VARCHAR(120) NOT NULL, present TINYINT NOT NULL,
                     PRIMARY KEY (fiche_id, position),
                     FOREIGN KEY (fiche_id) REFERENCES fiches(id) ON DELETE CASCADE
-                )
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
                 """);
-            s.execute("PRAGMA user_version = 1");
         }
     }
 
@@ -139,7 +115,7 @@ public class Depot {
         }
     }
 
-    private Base chargerSqlite() {
+    private Base chargerMysql() {
         Base resultat = new Base();
         int maxId = 0;
         try (Connection c = connexion()) {
@@ -155,7 +131,7 @@ public class Depot {
                         resultat.utilisateurs.add(new Enseignant(id, r.getString("nom"), r.getString("prenom"),
                                 r.getString("login"), r.getString("sel"), r.getString("empreinte")));
                     } else {
-                        throw new AppException("Role inconnu dans la base SQLite : " + role);
+                        throw new AppException("Rôle inconnu dans la base MySQL : " + role);
                     }
                     maxId = Math.max(maxId, id);
                 }
@@ -216,7 +192,7 @@ public class Depot {
             resultat.recalerProchainId(maxId + 1);
             return resultat;
         } catch (SQLException e) {
-            throw new AppException("Lecture de la base SQLite impossible : " + fichier, e);
+            throw new AppException("Lecture de MySQL impossible.", e);
         }
     }
 
@@ -247,7 +223,7 @@ public class Depot {
                 throw e;
             }
         } catch (SQLException e) {
-            throw new AppException("Enregistrement SQLite impossible : " + fichier, e);
+            throw new AppException("Enregistrement MySQL impossible.", e);
         }
     }
 
