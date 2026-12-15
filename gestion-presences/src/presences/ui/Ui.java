@@ -92,37 +92,6 @@ public final class Ui {
         fenetre.setIconImage(image);
     }
 
-    static JPanel carteStat(String titre, String valeur, String detail, Color couleur) {
-        JPanel carte = new JPanel(new BorderLayout(0, 6));
-        carte.setBackground(SURFACE);
-        carte.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(LIGNE),
-                BorderFactory.createEmptyBorder(0, 14, 12, 14)));
-        JPanel barre = new JPanel();
-        barre.setBackground(couleur);
-        barre.setPreferredSize(new Dimension(10, 5));
-        carte.add(barre, BorderLayout.NORTH);
-        JPanel contenu = new JPanel(new BorderLayout(0, 4));
-        contenu.setOpaque(false);
-        JLabel nom = new JLabel(titre.toUpperCase(java.util.Locale.FRENCH));
-        nom.setForeground(TEXTE_DOUX);
-        nom.setFont(nom.getFont().deriveFont(Font.BOLD, 11f));
-        JLabel chiffre = new JLabel(valeur);
-        chiffre.setForeground(ENCRE);
-        chiffre.setFont(chiffre.getFont().deriveFont(Font.BOLD, 26f));
-        JLabel note = new JLabel(detail);
-        note.setForeground(TEXTE_DOUX);
-        note.setFont(note.getFont().deriveFont(12f));
-        contenu.add(nom, BorderLayout.NORTH);
-        contenu.add(chiffre, BorderLayout.CENTER);
-        contenu.add(note, BorderLayout.SOUTH);
-        JPanel marge = new JPanel(new BorderLayout());
-        marge.setOpaque(false);
-        marge.setBorder(BorderFactory.createEmptyBorder(10, 0, 0, 0));
-        marge.add(contenu, BorderLayout.CENTER);
-        carte.add(marge, BorderLayout.CENTER);
-        return carte;
-    }
-
     static void styliserTable(JTable table) {
         table.setFillsViewportHeight(true);
         table.setRowHeight(32);

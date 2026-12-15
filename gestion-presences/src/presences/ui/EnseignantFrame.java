@@ -26,16 +26,7 @@ public class EnseignantFrame extends JFrame {
         JPanel contenu = new JPanel(new BorderLayout(0, 0));
         contenu.setBackground(Ui.FOND);
         contenu.add(Ui.entete("Espace enseignant", "Bonjour " + enseignant.getNomComplet() + " — appel et historique des présences", deconnexion), BorderLayout.NORTH);
-        JPanel resume = new JPanel(new GridLayout(1, 2, 12, 0));
-        resume.setBackground(Ui.FOND);
-        resume.setBorder(BorderFactory.createEmptyBorder(16, 20, 14, 20));
-        resume.add(Ui.carteStat("Cours attribués", String.valueOf(service.mesCours(enseignant.getId()).size()), "classes et matières à suivre", Ui.ACCENT));
-        resume.add(Ui.carteStat("Fiches enregistrées", String.valueOf(service.historique(enseignant.getId()).size()), "appels réalisés", new Color(59, 130, 246)));
-        JPanel espace = new JPanel(new BorderLayout(0, 0));
-        espace.setBackground(Ui.FOND);
-        espace.add(resume, BorderLayout.NORTH);
-        espace.add(onglets, BorderLayout.CENTER);
-        contenu.add(espace, BorderLayout.CENTER);
+        contenu.add(onglets, BorderLayout.CENTER);
         setContentPane(contenu);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(1080, 700);

@@ -26,17 +26,7 @@ public class AdminFrame extends JFrame {
         JPanel contenu = new JPanel(new BorderLayout(0, 0));
         contenu.setBackground(Ui.FOND);
         contenu.add(Ui.entete("Espace administration", "Bonjour " + admin.getNomComplet() + " — gérez les classes, les étudiants et les cours", deconnexion), BorderLayout.NORTH);
-        JPanel resume = new JPanel(new GridLayout(1, 3, 12, 0));
-        resume.setBackground(Ui.FOND);
-        resume.setBorder(BorderFactory.createEmptyBorder(16, 20, 14, 20));
-        resume.add(Ui.carteStat("Étudiants", String.valueOf(gs.etudiants().size()), "inscrits dans l’établissement", Ui.ACCENT));
-        resume.add(Ui.carteStat("Classes", String.valueOf(gs.classes().size()), "groupes pédagogiques", new Color(59, 130, 246)));
-        resume.add(Ui.carteStat("Enseignants", String.valueOf(gs.enseignants().size()), "comptes actifs", new Color(96, 165, 250)));
-        JPanel espace = new JPanel(new BorderLayout(0, 0));
-        espace.setBackground(Ui.FOND);
-        espace.add(resume, BorderLayout.NORTH);
-        espace.add(onglets, BorderLayout.CENTER);
-        contenu.add(espace, BorderLayout.CENTER);
+        contenu.add(onglets, BorderLayout.CENTER);
         setContentPane(contenu);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(1120, 740);
