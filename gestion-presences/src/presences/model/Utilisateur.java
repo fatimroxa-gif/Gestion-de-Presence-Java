@@ -22,6 +22,12 @@ public abstract class Utilisateur implements Serializable {
         changerMotDePasse(motDePasse);
     }
 
+    /** Constructeur de restauration : conserve le sel et l'empreinte deja stockes. */
+    protected Utilisateur(int id, String nom, String prenom, String login, String sel, String empreinte) {
+        this.id = id; this.nom = nom; this.prenom = prenom; this.login = login;
+        this.sel = sel; this.empreinte = empreinte;
+    }
+
     public abstract Role getRole();
 
     public boolean verifierMotDePasse(String motDePasse) { return empreinte.equals(hacher(motDePasse)); }
@@ -38,6 +44,10 @@ public abstract class Utilisateur implements Serializable {
     public String getNom() { return nom; }
     public String getPrenom() { return prenom; }
     public String getLogin() { return login; }
+    /** Valeur necessaire au depot pour persister le mot de passe sans le texte clair. */
+    public String getSel() { return sel; }
+    /** Empreinte necessaire au depot pour persister le mot de passe sans le texte clair. */
+    public String getEmpreinte() { return empreinte; }
     public void setNom(String nom) { this.nom = nom; }
     public void setPrenom(String prenom) { this.prenom = prenom; }
     public void setLogin(String login) { this.login = login; }

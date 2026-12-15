@@ -1,20 +1,23 @@
 # Guide d'installation et d'utilisation — Gestion des présences
 
 ## 1. Prérequis
-- **Java 17 ou plus récent** (JDK pour compiler, JRE suffisant pour lancer). Vérifier : `java -version`.
-- Aucune autre bibliothèque, aucun serveur de base de données.
+- **Java 17 ou plus récent** (JDK pour compiler et lancer).
+- **Maven 3.8 ou plus récent** pour télécharger le pilote JDBC et construire le JAR autonome.
+- SQLite est embarqué dans l'application via le pilote JDBC : aucun serveur de base de données n'est à démarrer.
 
 ## 2. Installation et lancement
-Le fichier `presences.jar` est fourni, prêt à l'emploi.
+Construisez d'abord l'application avec `./build.sh` (Windows : `mvn clean package -DskipTests` depuis la racine du dépôt). Le JAR autonome est créé dans `gestion-presences/target/presences.jar`.
 
 | Système | Lancement |
 |---|---|
-| Windows | double-clic sur `lancer.bat` (ou `java -jar presences.jar`) |
-| Linux / macOS | `./lancer.sh` (ou `java -jar presences.jar`) |
+| Windows | double-clic sur `lancer.bat` (après la compilation) |
+| Linux / macOS | `./lancer.sh` (après la compilation) |
 
-Lancez toujours depuis le dossier du projet : les données sont lues et écrites dans `donnees/presences.dat`.
+La base SQLite est enregistrée dans `gestion-presences/donnees/presences.sqlite`. Les scripts de lancement choisissent ce chemin depuis la racine du dépôt comme depuis le dossier `gestion-presences`.
 
-**Recompiler** (facultatif) : avec un JDK 17+, `./build.sh` (Linux/macOS, ou Git Bash sous Windows). Avec un IDE (IntelliJ, Eclipse, NetBeans) : créer un projet Java et ajouter le dossier `src` comme dossier de sources ; la classe de démarrage est `presences.Main`.
+À la première ouverture après cette mise à jour, si `donnees/presences.dat` existe et qu'aucune donnée SQLite n'existe encore, l'application importe automatiquement les données dans SQLite. Le fichier `.dat` original n'est pas supprimé ni modifié. En l'absence de fichier historique, les données de démonstration sont créées.
+
+**Recompiler** : `./build.sh` (Linux/macOS ou Git Bash) ou `mvn clean package -DskipTests` depuis la racine. Dans Eclipse, actualiser le projet Maven après l'ajout du `pom.xml`; la classe de démarrage est `presences.Main`.
 
 **Lancer les tests** (après `./build.sh`) : `./tester.sh` (24 vérifications automatiques).
 
@@ -26,7 +29,7 @@ Lancez toujours depuis le dossier du projet : les données sont lues et écrites
 | Enseignant (Traoré Awa) | `traore` | `prof123` |
 
 Jeu de données : 2 classes (L3 DASI : 8 étudiants, L2 Informatique : 6 étudiants), 4 matières, 5 cours attribués.
-Pour repartir de zéro, supprimez `donnees/presences.dat` : il sera recréé au prochain lancement.
+Pour repartir de zéro, sauvegardez puis supprimez `donnees/presences.sqlite` : la base de démonstration sera recréée au prochain lancement (si l'ancien `.dat` est toujours présent, il sera réimporté).
 
 ## 4. Utilisation — Administrateur
 Onglets : **Étudiants**, **Classes**, **Matières**, **Enseignants**, **Cours (matières, enseignants)**.

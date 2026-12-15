@@ -1,6 +1,10 @@
 out/
 bin/
+target/
 *.class
 .classpath
 .project
 .settings
+donnees/presences.sqlite
+donnees/presences.sqlite-shm
+donnees/presences.sqlite-wal

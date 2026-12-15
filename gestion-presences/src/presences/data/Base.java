@@ -17,4 +17,9 @@ public class Base implements Serializable {
     private int prochainId = 1;
 
     public int nouvelId() { return prochainId++; }
+
+    /** Repositionne le compteur après restauration d'identifiants SQL existants. */
+    public void recalerProchainId(int prochainId) {
+        this.prochainId = Math.max(this.prochainId, prochainId);
+    }
 }

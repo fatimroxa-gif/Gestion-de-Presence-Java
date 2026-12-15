@@ -1,8 +1,6 @@
 #!/bin/sh
-# Compile et construit presences.jar (JDK 17 ou plus requis)
+# Compile le projet et fabrique un JAR autonome avec le pilote SQLite.
 set -e
-rm -rf out && mkdir out
-javac -encoding UTF-8 -d out $(find src -name '*.java')
-printf 'Main-Class: presences.Main\n' > manifest.txt
-jar cfm presences.jar manifest.txt -C out .
-echo "OK : presences.jar construit. Lancez ./lancer.sh"
+cd "$(dirname "$0")/.."
+mvn -q clean package -DskipTests
+echo "OK : gestion-presences/target/presences.jar construit."
