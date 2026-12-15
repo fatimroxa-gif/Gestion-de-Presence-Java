@@ -82,6 +82,24 @@ abstract class PanneauCrud extends JPanel {
         formulaire.add(composant);
     }
 
+    /** Place les libellés au-dessus de leurs champs, en colonnes sur une même rangée. */
+    protected void champEnColonnes(String libelle, JComponent composant, int colonne) {
+        composant.setPreferredSize(new Dimension(220, 36));
+        JLabel etiquette = new JLabel(libelle);
+        etiquette.setForeground(Ui.ENCRE);
+        etiquette.setFont(etiquette.getFont().deriveFont(Font.BOLD, 13f));
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridx = colonne;
+        c.insets = new Insets(4, 8, 4, 8);
+        c.anchor = GridBagConstraints.LINE_START;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.weightx = 1;
+        c.gridy = 0;
+        formulaire.add(etiquette, c);
+        c.gridy = 1;
+        formulaire.add(composant, c);
+    }
+
     abstract void rafraichir();
     abstract void ajouter();
     abstract void modifier(int id);

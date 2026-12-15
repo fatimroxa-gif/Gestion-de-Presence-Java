@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>ci.fatimroxa</groupId>
-    <artifactId>gestion-de-presence-java</artifactId>
+    <artifactId>presence-usjl</artifactId>
     <version>1.0.0</version>
 
     <properties>
@@ -23,7 +23,7 @@
     <build>
         <sourceDirectory>${project.basedir}/gestion-presences/src</sourceDirectory>
         <directory>${project.basedir}/gestion-presences/target</directory>
-        <finalName>presences</finalName>
+        <finalName>presence-usjl</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

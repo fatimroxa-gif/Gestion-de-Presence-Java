@@ -1,4 +1,4 @@
-# Guide d'installation et d'utilisation — Gestion des présences
+# Guide d'installation et d'utilisation — Présence USJL
 
 ## 1. Prérequis
 - **Java 17 ou plus récent** (JDK pour compiler et lancer).
@@ -6,7 +6,7 @@
 - Un serveur MySQL (ou MariaDB compatible) doit être installé et démarré. Le pilote officiel MySQL Connector/J est téléchargé par Maven.
 
 ## 2. Installation et lancement
-Construisez d'abord l'application avec `./build.sh` (Windows : `mvn clean package -DskipTests` depuis la racine du dépôt). Le JAR autonome est créé dans `gestion-presences/target/presences.jar`.
+Construisez d'abord l'application avec `./build.sh` (Windows : `mvn clean package -DskipTests` depuis la racine du dépôt). Le JAR autonome est créé dans `gestion-presences/target/presence-usjl.jar`.
 
 | Système | Lancement |
 |---|---|
@@ -48,7 +48,7 @@ Onglets : **Étudiants**, **Classes**, **Matières**, **Enseignants**, **Cours (
 Plusieurs appels le même jour pour la même classe et la même matière sont possibles : chacun donne une fiche distincte, horodatée.
 
 ## 6. Fichiers fournis
-`presences.jar` (application), `src/` (code source), `donnees/` (jeu de données), `exemple/` (fiche exportée PDF et Excel), `docs/` (diagrammes UML en PlantUML).
+`presence-usjl.jar` (application), `src/` (code source), `donnees/` (jeu de données), `exemple/` (fiche exportée PDF et Excel), `docs/` (diagrammes UML en PlantUML).
 
 ## 7. Voir les tables MySQL
 - **HeidiSQL** : connectez-vous à `localhost`, port `3306`, utilisateur `root`, puis ouvrez `gestion_presences`.

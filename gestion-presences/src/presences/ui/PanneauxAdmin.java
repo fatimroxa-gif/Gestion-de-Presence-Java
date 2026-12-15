@@ -34,7 +34,11 @@ final class PanneauxAdmin {
         Etudiants(GestionService gs) {
             super("ID", "Matricule", "Nom", "Prénom", "Classe");
             this.gs = gs;
-            champ("Matricule", matricule); champ("Nom", nom); champ("Prénom", prenom); champ("Classe", classe);
+            formulaire.setLayout(new java.awt.GridBagLayout());
+            champEnColonnes("Matricule", matricule, 0);
+            champEnColonnes("Nom", nom, 1);
+            champEnColonnes("Prénom", prenom, 2);
+            champEnColonnes("Classe", classe, 3);
             JButton affecter = new JButton("Affecter à la classe choisie");
             affecter.addActionListener(e -> {
                 Integer id = idSelectionne();

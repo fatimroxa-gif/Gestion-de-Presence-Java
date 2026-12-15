@@ -1,18 +1,17 @@
 package presences.ui;
 
+import java.awt.*;
+import javax.swing.*;
 import presences.AppException;
 import presences.data.Depot;
 import presences.model.Enseignant;
 import presences.model.Utilisateur;
 import presences.service.AuthService;
 
-import javax.swing.*;
-import java.awt.*;
-
-/** Fenêtre de connexion centrée, aux couleurs de l'UJSL. */
+/** Fenêtre de connexion centrée de Présence USJL. */
 public class LoginFrame extends JFrame {
     public LoginFrame(Depot depot) {
-        super("UJSL — Gestion des présences — Connexion");
+        super("Présence USJL — Connexion");
         Ui.appliquerLogoFenetre(this);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
@@ -60,10 +59,10 @@ public class LoginFrame extends JFrame {
         JPanel nomEcole = new JPanel();
         nomEcole.setOpaque(false);
         nomEcole.setLayout(new BoxLayout(nomEcole, BoxLayout.Y_AXIS));
-        JLabel ujsl = new JLabel("UJSL");
+        JLabel ujsl = new JLabel("USJL");
         ujsl.setForeground(Ui.PRIMAIRE);
         ujsl.setFont(ujsl.getFont().deriveFont(Font.BOLD, 25f));
-        JLabel nomApplication = new JLabel("GESTION DES PRÉSENCES");
+        JLabel nomApplication = new JLabel("PRÉSENCE USJL");
         nomApplication.setForeground(Ui.TEXTE_DOUX);
         nomApplication.setFont(nomApplication.getFont().deriveFont(Font.BOLD, 11f));
         nomEcole.add(Box.createVerticalGlue());
@@ -102,7 +101,7 @@ public class LoginFrame extends JFrame {
         ok.setAlignmentX(Component.CENTER_ALIGNMENT);
         ok.setPreferredSize(new Dimension(350, 48));
         ok.setMaximumSize(new Dimension(Integer.MAX_VALUE, 48));
-        JLabel securite = new JLabel("Accès réservé au personnel de l’UJSL", SwingConstants.CENTER);
+        JLabel securite = new JLabel("Accès réservé au personnel de l’USJL", SwingConstants.CENTER);
         securite.setForeground(Ui.TEXTE_DOUX);
         securite.setFont(securite.getFont().deriveFont(12f));
         securite.setAlignmentX(Component.CENTER_ALIGNMENT);

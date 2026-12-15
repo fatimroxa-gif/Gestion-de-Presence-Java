@@ -10,7 +10,7 @@ import java.awt.*;
 /** Espace de l'enseignant : appel et historique. */
 public class EnseignantFrame extends JFrame {
     public EnseignantFrame(Depot depot, Enseignant enseignant) {
-        super("UJSL — Gestion des présences — Enseignant (" + enseignant.getNomComplet() + ")");
+        super("Présence USJL — Enseignant (" + enseignant.getNomComplet() + ")");
         Ui.appliquerLogoFenetre(this);
         AppelService service = new AppelService(depot);
         PanneauHistorique historique = new PanneauHistorique(enseignant, service);
