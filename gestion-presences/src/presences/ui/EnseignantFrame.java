@@ -22,13 +22,14 @@ public class EnseignantFrame extends JFrame {
 
         JButton deconnexion = new JButton("Se déconnecter");
         deconnexion.addActionListener(e -> { dispose(); new LoginFrame(depot).setVisible(true); });
-        JPanel haut = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        haut.add(deconnexion);
-
-        add(haut, BorderLayout.NORTH);
-        add(onglets, BorderLayout.CENTER);
+        JPanel contenu = new JPanel(new BorderLayout(0, 0));
+        contenu.setBackground(Ui.FOND);
+        contenu.add(Ui.entete("Espace enseignant", "Bonjour " + enseignant.getNomComplet() + " — appel et historique des présences", deconnexion), BorderLayout.NORTH);
+        contenu.add(onglets, BorderLayout.CENTER);
+        setContentPane(contenu);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(900, 600);
+        setSize(1080, 700);
+        setMinimumSize(new Dimension(860, 580));
         setLocationRelativeTo(null);
     }
 }

@@ -29,23 +29,34 @@ class PanneauAppel extends JPanel {
     PanneauAppel(Enseignant enseignant, AppelService service, Runnable apresEnregistrement) {
         super(new BorderLayout(8, 8));
         this.enseignant = enseignant; this.service = service; this.apresEnregistrement = apresEnregistrement;
-        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        setBackground(Ui.FOND);
+        setBorder(BorderFactory.createEmptyBorder(14, 16, 14, 16));
+        Ui.styliserTable(table);
         table.removeColumn(table.getColumnModel().getColumn(4));   // l'ID reste dans le modèle mais n'est pas affiché
-        table.setRowHeight(24);
         table.getColumnModel().getColumn(0).setMaxWidth(80);
 
         JPanel haut = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        haut.setBackground(Ui.SURFACE);
+        haut.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Ui.LIGNE),
+                BorderFactory.createEmptyBorder(8, 12, 8, 12)));
         haut.add(new JLabel("Classe et matière :"));
         haut.add(cours);
         JButton actualiser = new JButton("Actualiser");
+        Ui.styliserBouton(actualiser, false);
         actualiser.addActionListener(e -> recharger());
         haut.add(actualiser);
 
         JButton tout = new JButton("Tout cocher"), rien = new JButton("Tout décocher"), valider = new JButton("Valider et enregistrer la fiche");
+        Ui.styliserBouton(tout, false);
+        Ui.styliserBouton(rien, false);
+        Ui.styliserBouton(valider, true);
         tout.addActionListener(e -> cocherTout(true));
         rien.addActionListener(e -> cocherTout(false));
         valider.addActionListener(e -> Ui.agir(this, this::valider));
         JPanel bas = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        bas.setBackground(Ui.SURFACE);
+        bas.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Ui.LIGNE),
+                BorderFactory.createEmptyBorder(8, 12, 8, 12)));
         bas.add(tout); bas.add(rien); bas.add(valider); bas.add(compteur);
 
         add(haut, BorderLayout.NORTH);

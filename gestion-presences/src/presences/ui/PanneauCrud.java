@@ -17,11 +17,13 @@ abstract class PanneauCrud extends JPanel {
 
     PanneauCrud(String... colonnes) {
         super(new BorderLayout(8, 8));
-        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        setBackground(Ui.FOND);
+        setBorder(BorderFactory.createEmptyBorder(14, 16, 14, 16));
         modele = new DefaultTableModel(colonnes, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         table = new JTable(modele);
+        Ui.styliserTable(table);
         table.setAutoCreateRowSorter(true);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.getSelectionModel().addListSelectionListener(e -> {
@@ -36,9 +38,20 @@ abstract class PanneauCrud extends JPanel {
             if (Ui.confirmer(this, "Confirmer la suppression ?")) { supprimer(id); rafraichir(); }
         }));
         btnVider.addActionListener(e -> { table.clearSelection(); vider(); });
+        Ui.styliserBouton(btnAjouter, true);
+        Ui.styliserBouton(btnModifier, false);
+        Ui.styliserBoutonDanger(btnSupprimer);
+        Ui.styliserBouton(btnVider, false);
         boutons.add(btnAjouter); boutons.add(btnModifier); boutons.add(btnSupprimer); boutons.add(btnVider);
 
         JPanel bas = new JPanel(new BorderLayout(6, 6));
+        bas.setBackground(Ui.SURFACE);
+        bas.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Ui.LIGNE),
+                BorderFactory.createEmptyBorder(12, 14, 8, 14)));
+        formulaire.setBackground(Ui.SURFACE);
+        formulaire.setBorder(BorderFactory.createEmptyBorder(2, 2, 10, 2));
+        boutons.setBackground(Ui.SURFACE);
+        boutons.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Ui.LIGNE));
         bas.add(formulaire, BorderLayout.CENTER);
         bas.add(boutons, BorderLayout.SOUTH);
         add(new JScrollPane(table), BorderLayout.CENTER);

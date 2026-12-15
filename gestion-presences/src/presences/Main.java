@@ -2,6 +2,7 @@ package presences;
 
 import presences.data.Depot;
 import presences.ui.LoginFrame;
+import presences.ui.Ui;
 
 import javax.swing.*;
 import java.nio.file.Path;
@@ -23,6 +24,7 @@ public class Main {
                 for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels())
                     if ("Nimbus".equals(info.getName())) UIManager.setLookAndFeel(info.getClassName());
             } catch (Exception ignore) { /* l'apparence par défaut convient */ }
+            Ui.appliquerStyle();
             new LoginFrame(depot).setVisible(true);
         });
     }

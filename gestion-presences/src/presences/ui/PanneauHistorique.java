@@ -27,8 +27,9 @@ class PanneauHistorique extends JPanel {
     PanneauHistorique(Enseignant enseignant, AppelService service) {
         super(new BorderLayout(8, 8));
         this.enseignant = enseignant; this.service = service;
-        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
-        table.setRowHeight(24);
+        setBackground(Ui.FOND);
+        setBorder(BorderFactory.createEmptyBorder(14, 16, 14, 16));
+        Ui.styliserTable(table);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) { if (e.getClickCount() == 2) voir(); }
@@ -40,7 +41,14 @@ class PanneauHistorique extends JPanel {
         pdf.addActionListener(e -> Ui.agir(this, () -> exporter(true)));
         excel.addActionListener(e -> Ui.agir(this, () -> exporter(false)));
         actualiser.addActionListener(e -> rafraichir());
+        Ui.styliserBouton(voir, true);
+        Ui.styliserBouton(pdf, false);
+        Ui.styliserBouton(excel, false);
+        Ui.styliserBouton(actualiser, false);
         JPanel bas = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        bas.setBackground(Ui.SURFACE);
+        bas.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Ui.LIGNE),
+                BorderFactory.createEmptyBorder(8, 12, 8, 12)));
         bas.add(voir); bas.add(pdf); bas.add(excel); bas.add(actualiser);
 
         add(new JScrollPane(table), BorderLayout.CENTER);
@@ -74,8 +82,10 @@ class PanneauHistorique extends JPanel {
         entete.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
         JDialog d = new JDialog(SwingUtilities.getWindowAncestor(this), "Fiche de présence n° " + f.getId(), Dialog.ModalityType.APPLICATION_MODAL);
         d.add(entete, BorderLayout.NORTH);
-        d.add(new JScrollPane(new JTable(m)), BorderLayout.CENTER);
-        d.setSize(560, 460);
+        JTable detail = new JTable(m);
+        Ui.styliserTable(detail);
+        d.add(new JScrollPane(detail), BorderLayout.CENTER);
+        d.setSize(760, 540);
         d.setLocationRelativeTo(this);
         d.setVisible(true);
     }
